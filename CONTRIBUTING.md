@@ -1,11 +1,17 @@
 # Contributing
 
-Install UCE with benchmark and test dependencies from the repository root:
+On Python 3.11 or later, install UCE with benchmark and test dependencies from
+the repository root:
 
 ```bash
-python -m pip install -e '.[benchmarks,dev,visualization]'
+python -m pip install -e '.[benchmarks,api,dev,visualization]'
 python -m pytest
 ```
+
+The analysis library also supports Python 3.10. Its tests need only
+`python -m pip install -e '.[dev,visualization]'` and
+`python -m pytest tests`. CI checks this separately from the benchmark/API suite;
+all checks use saved or synthetic inputs and make no paid API calls.
 
 The core library uses NumPy, SciPy, pandas, and scikit-learn. Keep model and API
 imports optional so saved binary activations can be analyzed on CPU without

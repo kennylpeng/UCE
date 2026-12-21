@@ -19,7 +19,8 @@ Documentation = "https://github.com/kennylpeng/uce#readme"
 Issues = "https://github.com/kennylpeng/uce/issues"
 
 [project.optional-dependencies]
-benchmarks = ["tqdm", "datasets>=2.18", "google-genai>=3", "openai[aiohttp]>=3", "httpx2", "tiktoken"]
+benchmarks = ["tqdm", "datasets>=2.18"]
+api = ["google-genai>=3", "openai[aiohttp]>=3", "httpx2", "tiktoken"]
 visualization = ["wordcloud>=1.9"]
 temporal-sae = ["torch>=2.6", "transformers>=4.56,<6", "huggingface_hub>=0.24", "safetensors>=0.4", "sentencepiece", "tqdm"]
 gemini = ["google-genai>=3", "torch>=2.6", "scipy>=1.11", "safetensors>=0.4", "huggingface_hub>=0.24", "tqdm"]

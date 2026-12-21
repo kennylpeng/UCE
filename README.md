@@ -46,7 +46,9 @@ the [encoding guide](docs/encoding.md) explains how to install them.
 
 The repository, Python distribution, import, and command are all named `uce`.
 Use `from uce import ConceptExplorer` for analysis. Benchmark code is included
-under `uce.benchmarks`; install `uce[benchmarks]` for its optional dependencies.
+under `uce.benchmarks`; install `uce[benchmarks]` for cached analysis and dataset
+preparation. Add the `api` extra on Python 3.11 or later to generate embeddings,
+interpret features, or request annotations.
 
 ## Explore binary concepts
 
@@ -97,7 +99,7 @@ data. See the [API reference](docs/api.md) and
 Install UCE with its benchmark dependencies:
 
 ```bash
-python -m pip install -e '.[benchmarks]'
+python -m pip install -e '.[benchmarks,api]'
 python benchmarks/run.py plan
 ```
 
@@ -105,7 +107,9 @@ python benchmarks/run.py plan
 or making API requests. Follow the [benchmark guide](benchmarks/README.md) to
 prepare shared splits, import compatible caches, encode, select hypotheses,
 annotate, measure, and export comparisons. Model dependencies may require
-separate environments.
+separate environments. The command above needs Python 3.11 or later for the API
+SDKs. In a Python 3.10 inference environment, install `.[benchmarks]` and the
+method-specific requirements instead.
 
 External cache directories are read-only. Reuse validates text hashes, request
 settings, model revisions, and artifact contents as applicable. Generating
@@ -128,7 +132,7 @@ tests/                    Analysis-library tests
 ## Development
 
 ```bash
-python -m pip install -e '.[benchmarks,dev,visualization]'
+python -m pip install -e '.[benchmarks,api,dev,visualization]'
 python -m pytest
 ```
 

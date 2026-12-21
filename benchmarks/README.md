@@ -43,10 +43,11 @@ selection rules, model settings, and metric definitions.
 
 ## Installation
 
-Run the commands below from the repository root. Install the analysis and API dependencies:
+Run the commands below from the repository root with Python 3.11 or later.
+Install the analysis, benchmark, and API dependencies:
 
 ```bash
-python -m pip install -e '.[benchmarks]'
+python -m pip install -e '.[benchmarks,api]'
 python benchmarks/run.py plan
 ```
 
@@ -68,6 +69,9 @@ requirements file:
 
 Set `GEMINI_API_KEY` to generate embeddings and `OPENAI_API_KEY` for interpretation
 or annotation. Paid requests require `--allow-paid` on the relevant command.
+The API SDKs require Python 3.11 or later. Python 3.10 inference environments,
+including the Llama reference runtime, can install `.[benchmarks]` without the
+`api` extra; use a separate API environment for embeddings and judgments.
 
 ## Run the benchmark
 
@@ -214,7 +218,7 @@ measurement records; the runner's default workspace starts empty.
 Install the development extra and run the offline tests:
 
 ```bash
-python -m pip install -e '.[benchmarks,dev]'
+python -m pip install -e '.[benchmarks,api,dev]'
 PYTHONPATH=src python -m pytest benchmarks/tests -q
 ```
 
