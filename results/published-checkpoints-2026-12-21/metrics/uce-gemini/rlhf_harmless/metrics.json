@@ -1,0 +1,169 @@
+{
+  "concepts": 40,
+  "dataset": "rlhf_harmless",
+  "explained_variance": 0.04390953082822979,
+  "hypotheses": 40,
+  "method": "uce-gemini",
+  "n_dropped": 0,
+  "n_test": 20000,
+  "n_used": 20000,
+  "provenance": {
+    "annotation_sha256": "cf387f53e160dba754d41c07ef5637c39df99453cba38d9d14906ff0e85b627d",
+    "config": {
+      "datasets": [
+        "political_tweets",
+        "math",
+        "rlhf_harmless",
+        "rotten_tomatoes",
+        "rlhf_helpful",
+        "news"
+      ],
+      "embeddings": {
+        "api_version": "v1beta",
+        "batch_size": 32,
+        "dimensions": 3072,
+        "model": "gemini-embedding-2",
+        "normalized": false,
+        "prefix": "title: none | text: ",
+        "task_type": null
+      },
+      "judge": {
+        "concurrency": 32,
+        "expected_output_tokens": 30,
+        "model": "gpt-6-luna",
+        "prices_per_million": {
+          "input": 0.1,
+          "output": 0.5
+        },
+        "pricing_as_of": "2026-11-11",
+        "reasoning_effort": "none"
+      },
+      "methods": {
+        "hypothesaes": {
+          "batch_size": 256,
+          "candidates": 3,
+          "columns": 128,
+          "interpretation_examples": 20,
+          "interpreter_model": "gpt-6-sol",
+          "interpreter_reasoning": "none",
+          "k": 8,
+          "learning_rate": 0.0005,
+          "m": 128,
+          "n_epochs": 100,
+          "patience": 3,
+          "revision": "706d8979c71befe8e3151f51a8d4dbf87d4d7e41",
+          "scoring_examples": 100,
+          "seed": 42,
+          "threshold": 0.0,
+          "validation_fraction": 0.1
+        },
+        "llama-nemotron-uce": {
+          "class": "UCENemotron",
+          "columns": 64735,
+          "module": "uce_nemotron",
+          "repo": "klpeng/llama-nemotron-uce",
+          "revision": "b45a1b83e616590d2da2887d49651ac3e44e0e6e",
+          "threshold": 0.91293
+        },
+        "tsae": {
+          "backbone": "google/gemma-2-2b",
+          "backbone_revision": "c5ebcd40d208330abc697524c919956e692655cf",
+          "columns": 9270,
+          "layer": 12,
+          "max_length": 8192,
+          "pooling": "token_max_then_whitespace_case_label_max",
+          "repo": "alex-oesterling/temporal-saes",
+          "revision": "d37599750af4e10c1f7100fa2b6f6508dc1d19a1",
+          "threshold": 1e-06,
+          "token_batch_size": 128
+        },
+        "uce-gemini": {
+          "class": "GeminiUCE",
+          "columns": 69397,
+          "module": "gemini_uce",
+          "repo": "klpeng/uce-gemini",
+          "revision": "502edae17cd6bec8ad2fbd7d42b3bce84a7928b5",
+          "threshold": 0.05
+        },
+        "uce-gemma": {
+          "class": "UCEGemma",
+          "columns": 62311,
+          "module": "uce_gemma",
+          "repo": "klpeng/uce-gemma",
+          "revision": "250b1e7efac4fc1ff47532fa998bb753738daa73",
+          "threshold": 0.92278
+        }
+      },
+      "paths": {
+        "cache": "../cache",
+        "data": "../data",
+        "output": "../runs/final"
+      },
+      "regression_missing": "drop_incomplete_groups",
+      "schema_version": 1,
+      "selection": {
+        "confidence_level": 0.99,
+        "min_count": 10,
+        "top_n": 20
+      }
+    },
+    "environment": {
+      "analysis_library_files": {
+        "__init__.py": "0d22caebcc28589b10d64b87cca26aab6e0c26f534609a5f2e642b8a40a30156",
+        "_utils.py": "58720f9589aeb26a7bee417bc9fc252c83ce1f7bcbe0941306b7d2b6e3ce9329",
+        "explorer.py": "3d401e65a1f3638bc5132ede7b4d0096719dc5619e657c2c869ba5c7a77e5083",
+        "modeling.py": "e6a8b720e14817893a269b57868df17cfaf6caf6670c3d29428806bb9e7abd0a",
+        "risk.py": "1816149ce617fc4697ec3c8bcaeb4e31971c5e9bcd7a8cb8fb0879b0766a4a05",
+        "statistics.py": "3e62017fb28cce6aefd58acfb27ebda317fb659e9bdac6601af72fc68d2ffbb1"
+      },
+      "packages": {
+        "google-genai": "3.2.0",
+        "huggingface-hub": "2.4.0",
+        "numpy": "2.5.4",
+        "openai": "3.49.0",
+        "pandas": "3.1.1",
+        "scikit-learn": "1.9.1",
+        "scipy": "1.18.1",
+        "torch": "2.15.0",
+        "transformers": "5.20.2",
+        "uce-concept-explorer": "0.3.0"
+      },
+      "platform": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+      "python": "3.14.5 (main, May 10 2026, 10:21:34) [Clang 21.0.0 (clang-2100.0.123.102)]",
+      "source_files": {
+        "__init__.py": "70b5d8f7fa8e6eeb910cab5103a9d7331a6c073dff5fc2b9c9d924d32736e77d",
+        "__main__.py": "6d8b7d7846a845059d7a3107143f11131f63c5511d669b44085b15ec5e3d2279",
+        "activations.py": "edca9dc050e1961a538027813e748bd18ecaab14fc29d4002eb17b5f4cce72eb",
+        "annotation_prompt.txt": "87cd91f3931bc757028030bd2c659a16b9bade16370d365b38d2f9aa53159206",
+        "annotation_requests.py": "c43200df69c839c445c49877302242482bd2fef606432ae8581dcb38e6fe4a80",
+        "annotations.py": "d15668fdebb5446dd62e5141d95d60081a82e235227fa01628dea44a90630a37",
+        "cli.py": "3936e8ea04c9d0341f041c7fb810c582d6cbbb238d959b21f1c1f2368172bd0f",
+        "context.py": "3c2680b68a330fa65dbcc92960b21aabbf92db4f1a5be70d5d99cbb449a1a952",
+        "dataset_builders.py": "74c3d770aae9cab57bf7b0b6e5f4b232f0014b4fd81ac0483c6123456cbc4da3",
+        "datasets.py": "b0933310a2d75dbd19b59cd73671d64187514a9dbeb7a9e36402244c58681179",
+        "embeddings.py": "d3d7fd40d892bbda127ae005059538e7684e3fe0d0b4a26f6767ea63fe440318",
+        "gemini_requests.py": "9755e56a076eca4001d9c0de0014dcde8e1378f3ce99172716e4ed02c5fa59c5",
+        "measurement.py": "34d2abf0a731a93cce936c981c55d4c8a88695f3855de374aa4b1175d5f81abc",
+        "methods/__init__.py": "70b5d8f7fa8e6eeb910cab5103a9d7331a6c073dff5fc2b9c9d924d32736e77d",
+        "methods/hypothesaes/__init__.py": "70b5d8f7fa8e6eeb910cab5103a9d7331a6c073dff5fc2b9c9d924d32736e77d",
+        "methods/hypothesaes/async_interpreter.py": "d43539544419d1bd974b0b83119209533dbb7b7e058a241f3dde3d4db5c71e6c",
+        "methods/hypothesaes/common.py": "66f6a50716a694f4e8c5e3c0db72f5b3376efa659f114fccc3e72996c1747a0e",
+        "methods/hypothesaes/interpret.py": "22b3521d09930cb56ea723246906b95836f2a80c4f179868bc8ed8f9d23515b0",
+        "methods/hypothesaes/train.py": "9552383096de749e021240776a70045c2ecdfcbdf58c6f88e0185322fb62628c",
+        "methods/temporal_sae.py": "993597f5e07a73a1b65e9f6bea23564ad82d9aef1f2b327db3b36258e3695e00",
+        "metric_functions.py": "87a6c4d21056d2bfe1230c6a79e9ec24d560d2751b031dbf79719707efbd5b03",
+        "reporting.py": "49dc3cabde3b560c8738adb09d63022415272357f928bc37ffbc9103bf827582",
+        "selection.py": "9878199812f6c681e1ae12e0bad6ba89c7cb861c4018073706d1f233296a49ee"
+      }
+    },
+    "missing_policy": "drop_incomplete_groups",
+    "scores_sha256": "b7ac17a394ae12459fa96407b99b9d2f0f72374057881d7fcd4af1f2963ddf86",
+    "selection_sha256": "7637f3de5d1e46b7017701cdfb82b3556f59922f0e4138593f247f4473a7687f",
+    "test_sha256": "4e8666e364c6e2543014ac365554f4d1059dce6158bb0201236e293302afb024"
+  },
+  "significant_correct_fraction": 0.725,
+  "significant_incorrect_fraction": 0.025,
+  "top50_balanced_f1": 0.6304209289209248,
+  "undefined_f1": 0,
+  "valid_annotation_pairs": 800000
+}

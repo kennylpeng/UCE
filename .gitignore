@@ -1,0 +1,42 @@
+# Python environments and build artifacts
+.venv*/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+build/
+dist/
+
+# Credentials and machine-local configuration
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+.DS_Store
+.idea/
+.vscode/
+
+# Generated data, model weights, annotations, and notebook outputs
+data/
+cache/
+runs/
+internal/
+.ipynb_checkpoints/
+*.npz
+*.npy
+*.pt
+*.pth
+*.safetensors
+*.zip
+*.tar
+*.tar.gz
+notebooks/uce_gemma_texts.csv
+notebooks/uce_gemma_metadata.json
+uce_gemma_texts.csv
+uce_gemma_metadata.json

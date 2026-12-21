@@ -1,0 +1,10 @@
+# Python 3.10 on Linux is the model's reference runtime.
+# Install the appropriate torch==2.7.1 CUDA or CPU wheel before this file.
+numpy==2.2.6
+scipy
+torch==2.7.1
+transformers==4.57.1
+sentence-transformers==5.4.0
+tokenizers==0.22.1
+safetensors==0.7.0
+huggingface-hub==0.36.0

@@ -1,0 +1,21 @@
+Check whether the TEXT satisfies a PROPERTY. Respond with Yes or No with an explanation that discusses the evidence from the TEXT (at most a sentence).
+
+Example 1:
+PROPERTY: "a natural scene."
+TEXT: "I love the way the sun sets in the evening."
+Output: Yes. Sunsets are natural scenes.
+
+Example 2:
+PROPERTY: "1st person perspective."
+TEXT: "Jacob is smart."
+Output: No. This text is written in a 3rd person perspective.
+
+Example 3:
+PROPERTY: "air travel."
+TEXT: "Delta's stock went down 10 percent."
+Output: Yes. Delta is an airline.
+
+Now complete the following example - Respond with Yes or No with an explanation that discusses the evidence from the TEXT.
+PROPERTY: "{hypothesis}"
+TEXT: "{text}"
+Output:

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "paths": {"data": "../data", "cache": "../cache", "output": "../runs/final"},
+  "datasets": ["political_tweets", "math", "rlhf_harmless", "rotten_tomatoes", "rlhf_helpful", "news"],
+  "selection": {"top_n": 20, "min_count": 10, "confidence_level": 0.99},
+  "embeddings": {"model": "gemini-embedding-2", "api_version": "v1beta", "prefix": "title: none | text: ", "task_type": null, "dimensions": 3072, "normalized": false, "batch_size": 32},
+  "judge": {"model": "gpt-6-luna", "reasoning_effort": "none", "concurrency": 32, "expected_output_tokens": 30, "prices_per_million": {"input": 0.10, "output": 0.50}, "pricing_as_of": "2026-11-11"},
+  "regression_missing": "drop_incomplete_groups",
+  "methods": {
+    "uce-gemma": {"repo": "klpeng/uce-gemma", "revision": "250b1e7efac4fc1ff47532fa998bb753738daa73", "module": "uce_gemma", "class": "UCEGemma", "columns": 62311, "threshold": 0.92278},
+    "llama-nemotron-uce": {"repo": "klpeng/llama-nemotron-uce", "revision": "b45a1b83e616590d2da2887d49651ac3e44e0e6e", "module": "uce_nemotron", "class": "UCENemotron", "columns": 64735, "threshold": 0.91293},
+    "uce-gemini": {"repo": "klpeng/uce-gemini", "revision": "502edae17cd6bec8ad2fbd7d42b3bce84a7928b5", "module": "gemini_uce", "class": "GeminiUCE", "columns": 69397, "threshold": 0.05},
+    "hypothesaes": {"revision": "706d8979c71befe8e3151f51a8d4dbf87d4d7e41", "columns": 128, "threshold": 0.0, "m": 128, "k": 8, "seed": 42, "validation_fraction": 0.1, "batch_size": 256, "n_epochs": 100, "learning_rate": 0.0005, "patience": 3, "interpreter_model": "gpt-6-sol", "interpreter_reasoning": "none", "candidates": 3, "interpretation_examples": 20, "scoring_examples": 100},
+    "tsae": {"repo": "alex-oesterling/temporal-saes", "revision": "d37599750af4e10c1f7100fa2b6f6508dc1d19a1", "backbone": "google/gemma-2-2b", "backbone_revision": "c5ebcd40d208330abc697524c919956e692655cf", "columns": 9270, "threshold": 0.000001, "layer": 12, "max_length": 8192, "token_batch_size": 128, "pooling": "token_max_then_whitespace_case_label_max"}
+  }
+}

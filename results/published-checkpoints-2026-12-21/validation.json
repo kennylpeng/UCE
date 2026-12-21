@@ -1,0 +1,227 @@
+{
+  "all_30_selections_match": true,
+  "check": "Recomputed training hypothesis selection with the packaged ConceptExplorer on the original saved training scores, frozen splits, and dictionaries. HypotheSAEs uses placeholder labels for uninterpreted features, as in the benchmark selector. Compared sets of (category, concept_id).",
+  "checks": [
+    {
+      "added": 0,
+      "dataset": "political_tweets",
+      "match": true,
+      "method": "hypothesaes",
+      "removed": 0
+    },
+    {
+      "added": 0,
+      "dataset": "math",
+      "match": true,
+      "method": "hypothesaes",
+      "removed": 0
+    },
+    {
+      "added": 0,
+      "dataset": "rlhf_harmless",
+      "match": true,
+      "method": "hypothesaes",
+      "removed": 0
+    },
+    {
+      "added": 0,
+      "dataset": "rotten_tomatoes",
+      "match": true,
+      "method": "hypothesaes",
+      "removed": 0
+    },
+    {
+      "added": 0,
+      "dataset": "rlhf_helpful",
+      "match": true,
+      "method": "hypothesaes",
+      "removed": 0
+    },
+    {
+      "added": 0,
+      "dataset": "news",
+      "match": true,
+      "method": "hypothesaes",
+      "removed": 0
+    },
+    {
+      "added": 0,
+      "dataset": "political_tweets",
+      "match": true,
+      "method": "llama-nemotron-uce",
+      "removed": 0
+    },
+    {
+      "added": 0,
+      "dataset": "math",
+      "match": true,
+      "method": "llama-nemotron-uce",
+      "removed": 0
+    },
+    {
+      "added": 0,
+      "dataset": "rlhf_harmless",
+      "match": true,
+      "method": "llama-nemotron-uce",
+      "removed": 0
+    },
+    {
+      "added": 0,
+      "dataset": "rotten_tomatoes",
+      "match": true,
+      "method": "llama-nemotron-uce",
+      "removed": 0
+    },
+    {
+      "added": 0,
+      "dataset": "rlhf_helpful",
+      "match": true,
+      "method": "llama-nemotron-uce",
+      "removed": 0
+    },
+    {
+      "added": 0,
+      "dataset": "news",
+      "match": true,
+      "method": "llama-nemotron-uce",
+      "removed": 0
+    },
+    {
+      "added": 0,
+      "dataset": "political_tweets",
+      "match": true,
+      "method": "tsae",
+      "removed": 0
+    },
+    {
+      "added": 0,
+      "dataset": "math",
+      "match": true,
+      "method": "tsae",
+      "removed": 0
+    },
+    {
+      "added": 0,
+      "dataset": "rlhf_harmless",
+      "match": true,
+      "method": "tsae",
+      "removed": 0
+    },
+    {
+      "added": 0,
+      "dataset": "rotten_tomatoes",
+      "match": true,
+      "method": "tsae",
+      "removed": 0
+    },
+    {
+      "added": 0,
+      "dataset": "rlhf_helpful",
+      "match": true,
+      "method": "tsae",
+      "removed": 0
+    },
+    {
+      "added": 0,
+      "dataset": "news",
+      "match": true,
+      "method": "tsae",
+      "removed": 0
+    },
+    {
+      "added": 0,
+      "dataset": "political_tweets",
+      "match": true,
+      "method": "uce-gemini",
+      "removed": 0
+    },
+    {
+      "added": 0,
+      "dataset": "math",
+      "match": true,
+      "method": "uce-gemini",
+      "removed": 0
+    },
+    {
+      "added": 0,
+      "dataset": "rlhf_harmless",
+      "match": true,
+      "method": "uce-gemini",
+      "removed": 0
+    },
+    {
+      "added": 0,
+      "dataset": "rotten_tomatoes",
+      "match": true,
+      "method": "uce-gemini",
+      "removed": 0
+    },
+    {
+      "added": 0,
+      "dataset": "rlhf_helpful",
+      "match": true,
+      "method": "uce-gemini",
+      "removed": 0
+    },
+    {
+      "added": 0,
+      "dataset": "news",
+      "match": true,
+      "method": "uce-gemini",
+      "removed": 0
+    },
+    {
+      "added": 0,
+      "dataset": "political_tweets",
+      "match": true,
+      "method": "uce-gemma",
+      "removed": 0
+    },
+    {
+      "added": 0,
+      "dataset": "math",
+      "match": true,
+      "method": "uce-gemma",
+      "removed": 0
+    },
+    {
+      "added": 0,
+      "dataset": "rlhf_harmless",
+      "match": true,
+      "method": "uce-gemma",
+      "removed": 0
+    },
+    {
+      "added": 0,
+      "dataset": "rotten_tomatoes",
+      "match": true,
+      "method": "uce-gemma",
+      "removed": 0
+    },
+    {
+      "added": 0,
+      "dataset": "rlhf_helpful",
+      "match": true,
+      "method": "uce-gemma",
+      "removed": 0
+    },
+    {
+      "added": 0,
+      "dataset": "news",
+      "match": true,
+      "method": "uce-gemma",
+      "removed": 0
+    }
+  ],
+  "packaged_analysis_distribution": "uce",
+  "packaged_analysis_import": "uce",
+  "packaged_analysis_library_sha256": {
+    "__init__.py": "0d22caebcc28589b10d64b87cca26aab6e0c26f534609a5f2e642b8a40a30156",
+    "__main__.py": "e080c2aa7363d009cafac5acf56f837fb4ace91be6387819b395d03a475f946f",
+    "_utils.py": "58720f9589aeb26a7bee417bc9fc252c83ce1f7bcbe0941306b7d2b6e3ce9329",
+    "explorer.py": "dcaf0a51d6bd7a8aa417182e404897022d28ff1f2452992de20a241ff0f381f8",
+    "modeling.py": "5641a743f4dd60488adb776ef5958df9483e839f9b2b0166946f03c37a6ef5b8",
+    "statistics.py": "3e62017fb28cce6aefd58acfb27ebda317fb659e9bdac6601af72fc68d2ffbb1"
+  },
+  "scope": "Selection identity only; inference, annotations, and end-to-end measurement were not rerun."
+}

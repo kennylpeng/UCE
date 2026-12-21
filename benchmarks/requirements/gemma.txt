@@ -1,0 +1,6 @@
+# Install UCE with its benchmarks extra first; use a separate environment.
+torch>=2.7
+transformers==5.20.2
+safetensors
+huggingface-hub
+sentencepiece

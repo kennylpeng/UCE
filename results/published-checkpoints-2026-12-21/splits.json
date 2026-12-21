@@ -1,0 +1,62 @@
+{
+  "math": {
+    "test": {
+      "rows": 6745,
+      "sha256": "179e24cd1e01ef7f0d832b002590ae6e18f55ed905af0fa325a1a81217fc66f4"
+    },
+    "train": {
+      "rows": 6745,
+      "sha256": "cb17db58980eeb2c7deefbbae382bc4f595d76e2306b9870eea9fc816453a1f7"
+    }
+  },
+  "news": {
+    "test": {
+      "rows": 8000,
+      "sha256": "347a07e216f6100ca5d19dcb4b1677fda7f9bf6035f67743e8b1b76490968444"
+    },
+    "train": {
+      "rows": 8000,
+      "sha256": "90b4a6490999d48787887842f917028408226cc68b822f819324037511f34d1c"
+    }
+  },
+  "political_tweets": {
+    "test": {
+      "rows": 4000,
+      "sha256": "8203c163c8cd5e6ed541b0ed56ed0d8a98a30886c13b1880e0c48b13f8d5a624"
+    },
+    "train": {
+      "rows": 4000,
+      "sha256": "d5d69251e198ede019d108833e1db6465815647d7bf0f4b56a66ebd1d0414075"
+    }
+  },
+  "rlhf_harmless": {
+    "test": {
+      "rows": 20000,
+      "sha256": "4e8666e364c6e2543014ac365554f4d1059dce6158bb0201236e293302afb024"
+    },
+    "train": {
+      "rows": 20000,
+      "sha256": "f562911d2d1e87f828348fd584f4ff37841aa4b56eb4ec77b3573f773186864d"
+    }
+  },
+  "rlhf_helpful": {
+    "test": {
+      "rows": 20000,
+      "sha256": "ff8974bc8e167dcf848b3993a0a5cb992b70dbf76a3bad7ac88e1946029288c3"
+    },
+    "train": {
+      "rows": 20000,
+      "sha256": "95c18d6df1780adef247b1634b4ed05c63977914e61a417a18ab23ea82d40c4f"
+    }
+  },
+  "rotten_tomatoes": {
+    "test": {
+      "rows": 4000,
+      "sha256": "fefa73e2191bf260de28a4336b22faeb661a5346891807bdd28f03cea52fd50b"
+    },
+    "train": {
+      "rows": 4000,
+      "sha256": "6c99f1c80b765636d27e3b9f8a48ef792dcbcb5fa373ea3e50b885bd0313a329"
+    }
+  }
+}

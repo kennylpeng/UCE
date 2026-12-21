@@ -1,0 +1,38 @@
+% Requires xcolor with table option and graphicx.
+\begin{table}[p]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrrr}
+Dataset & Metric & \shortstack{uce-gemma} & \shortstack{llama-nemotron-uce} & \shortstack{uce-gemini} & \shortstack{hypothesaes} & \shortstack{tsae} \\
+\hline
+Political tweets & Significant correct (\%) & \cellcolor[HTML]{FFDF7E}85.0 & \cellcolor[HTML]{FFD966}90.0 & \cellcolor[HTML]{FFE289}82.5 & \cellcolor[HTML]{FFE595}80.0 & \cellcolor[HTML]{FFFFFF}57.5 \\
+Political tweets & Significant incorrect (\%) & \cellcolor[HTML]{FFD966}0.0 & \cellcolor[HTML]{FFD966}0.0 & \cellcolor[HTML]{FFECB2}2.5 & \cellcolor[HTML]{FFFFFF}5.0 & \cellcolor[HTML]{FFFFFF}5.0 \\
+Political tweets & Top-50 balanced F1 & \cellcolor[HTML]{FFD966}0.924 & \cellcolor[HTML]{FFDB6E}0.911 & \cellcolor[HTML]{FFDB6C}0.914 & \cellcolor[HTML]{FFE79D}0.840 & \cellcolor[HTML]{FFFFFF}0.689 \\
+Political tweets & CV explained variance (\%) & \cellcolor[HTML]{FFE493}23.71 & \cellcolor[HTML]{FFE28B}24.17 & \cellcolor[HTML]{FFF0C2}21.05 & \cellcolor[HTML]{FFD966}26.26 & \cellcolor[HTML]{FFFFFF}17.59 \\
+Math & Significant correct (\%) & \cellcolor[HTML]{FFD966}95.0 & \cellcolor[HTML]{FFD966}95.0 & \cellcolor[HTML]{FFDC71}93.8 & \cellcolor[HTML]{FFD966}95.0 & \cellcolor[HTML]{FFFFFF}77.5 \\
+Math & Significant incorrect (\%) & \cellcolor[HTML]{FFD966}0.0 & \cellcolor[HTML]{FFD966}0.0 & \cellcolor[HTML]{FFFFFF}1.2 & \cellcolor[HTML]{FFFFFF}1.2 & \cellcolor[HTML]{FFFFFF}1.2 \\
+Math & Top-50 balanced F1 & \cellcolor[HTML]{FFE38D}0.853 & \cellcolor[HTML]{FFE289}0.859 & \cellcolor[HTML]{FFE492}0.845 & \cellcolor[HTML]{FFD966}0.912 & \cellcolor[HTML]{FFFFFF}0.681 \\
+Math & CV explained variance (\%) & \cellcolor[HTML]{FFDD74}70.32 & \cellcolor[HTML]{FFDA6A}71.68 & \cellcolor[HTML]{FFD966}72.13 & \cellcolor[HTML]{FFDF7E}69.05 & \cellcolor[HTML]{FFFFFF}52.86 \\
+RLHF Harmless & Significant correct (\%) & \cellcolor[HTML]{FFE699}72.5 & \cellcolor[HTML]{FFD966}77.5 & \cellcolor[HTML]{FFE699}72.5 & \cellcolor[HTML]{FFD966}77.5 & \cellcolor[HTML]{FFFFFF}62.5 \\
+RLHF Harmless & Significant incorrect (\%) & \cellcolor[HTML]{FFD966}0.0 & \cellcolor[HTML]{FFECB2}5.0 & \cellcolor[HTML]{FFE28C}2.5 & \cellcolor[HTML]{FFE28C}2.5 & \cellcolor[HTML]{FFFFFF}10.0 \\
+RLHF Harmless & Top-50 balanced F1 & \cellcolor[HTML]{FFDF7F}0.828 & \cellcolor[HTML]{FFDC74}0.845 & \cellcolor[HTML]{FFFFFF}0.630 & \cellcolor[HTML]{FFD966}0.867 & \cellcolor[HTML]{FFECB1}0.751 \\
+RLHF Harmless & CV explained variance (\%) & \cellcolor[HTML]{FFFDF7}3.64 & \cellcolor[HTML]{FFE7A0}4.42 & \cellcolor[HTML]{FFE8A3}4.39 & \cellcolor[HTML]{FFD966}4.94 & \cellcolor[HTML]{FFFFFF}3.57 \\
+Rotten Tomatoes & Significant correct (\%) & \cellcolor[HTML]{FFD966}75.0 & \cellcolor[HTML]{FFE9A8}67.5 & \cellcolor[HTML]{FFFAE9}60.0 & \cellcolor[HTML]{FFE9A8}67.5 & \cellcolor[HTML]{FFFFFF}57.5 \\
+Rotten Tomatoes & Significant incorrect (\%) & \cellcolor[HTML]{FFD966}0.0 & \cellcolor[HTML]{FFE699}2.5 & \cellcolor[HTML]{FFFFFF}7.5 & \cellcolor[HTML]{FFF2CC}5.0 & \cellcolor[HTML]{FFE699}2.5 \\
+Rotten Tomatoes & Top-50 balanced F1 & \cellcolor[HTML]{FFE28A}0.761 & \cellcolor[HTML]{FFDE79}0.784 & \cellcolor[HTML]{FFD968}0.807 & \cellcolor[HTML]{FFD966}0.809 & \cellcolor[HTML]{FFFFFF}0.603 \\
+Rotten Tomatoes & CV explained variance (\%) & \cellcolor[HTML]{FFD967}69.12 & \cellcolor[HTML]{FFD966}69.18 & \cellcolor[HTML]{FFDD75}67.83 & \cellcolor[HTML]{FFFFFF}55.80 & \cellcolor[HTML]{FFFAEA}57.66 \\
+RLHF Helpful & Significant correct (\%) & \cellcolor[HTML]{FFF2CC}65.0 & \cellcolor[HTML]{FFE699}72.5 & \cellcolor[HTML]{FFFFFF}57.5 & \cellcolor[HTML]{FFF7DD}62.5 & \cellcolor[HTML]{FFD966}80.0 \\
+RLHF Helpful & Significant incorrect (\%) & \cellcolor[HTML]{FFE699}2.5 & \cellcolor[HTML]{FFD966}0.0 & \cellcolor[HTML]{FFFFFF}7.5 & \cellcolor[HTML]{FFF2CC}5.0 & \cellcolor[HTML]{FFE699}2.5 \\
+RLHF Helpful & Top-50 balanced F1 & \cellcolor[HTML]{FFE187}0.846 & \cellcolor[HTML]{FFE082}0.853 & \cellcolor[HTML]{FFFFFF}0.665 & \cellcolor[HTML]{FFD966}0.895 & \cellcolor[HTML]{FFFBF0}0.687 \\
+RLHF Helpful & CV explained variance (\%) & \cellcolor[HTML]{FFE390}3.26 & \cellcolor[HTML]{FFD966}3.49 & \cellcolor[HTML]{FFFFFF}2.64 & \cellcolor[HTML]{FFEBAE}3.09 & \cellcolor[HTML]{FFF8E5}2.78 \\
+News & Significant correct (\%) & \cellcolor[HTML]{FFFFFF}93.8 & \cellcolor[HTML]{FFE699}96.2 & \cellcolor[HTML]{FFF2CC}95.0 & \cellcolor[HTML]{FFD966}97.5 & \cellcolor[HTML]{FFE699}96.2 \\
+News & Significant incorrect (\%) & \cellcolor[HTML]{FFFFFF}2.5 & \cellcolor[HTML]{FFD966}1.2 & \cellcolor[HTML]{FFFFFF}2.5 & \cellcolor[HTML]{FFD966}1.2 & \cellcolor[HTML]{FFFFFF}2.5 \\
+News & Top-50 balanced F1 & \cellcolor[HTML]{FFDC71}0.915 & \cellcolor[HTML]{FFD966}0.923 & \cellcolor[HTML]{FFE188}0.900 & \cellcolor[HTML]{FFFFFF}0.822 & \cellcolor[HTML]{FFFCF1}0.831 \\
+News & CV explained variance (\%) & \cellcolor[HTML]{FFE083}60.71 & \cellcolor[HTML]{FFDB6F}62.38 & \cellcolor[HTML]{FFDD77}61.75 & \cellcolor[HTML]{FFFFFF}50.34 & \cellcolor[HTML]{FFD966}63.14 \\
+Overall & Significant correct (\%) & \cellcolor[HTML]{FFE082}81.0 & \cellcolor[HTML]{FFD966}83.1 & \cellcolor[HTML]{FFEEBB}76.9 & \cellcolor[HTML]{FFE490}80.0 & \cellcolor[HTML]{FFFFFF}71.9 \\
+Overall & Significant incorrect (\%) & \cellcolor[HTML]{FFD966}0.8 & \cellcolor[HTML]{FFE185}1.5 & \cellcolor[HTML]{FFFFFF}4.0 & \cellcolor[HTML]{FFF7E0}3.3 & \cellcolor[HTML]{FFFFFF}4.0 \\
+Overall & Top-50 balanced F1 & \cellcolor[HTML]{FFDB6E}0.854 & \cellcolor[HTML]{FFD966}0.862 & \cellcolor[HTML]{FFEAAA}0.794 & \cellcolor[HTML]{FFDA6B}0.857 & \cellcolor[HTML]{FFFFFF}0.707 \\
+Overall & CV explained variance (\%) & \cellcolor[HTML]{FFDE78}38.46 & \cellcolor[HTML]{FFD966}39.22 & \cellcolor[HTML]{FFDF7C}38.30 & \cellcolor[HTML]{FFF3CF}34.91 & \cellcolor[HTML]{FFFFFF}32.93 \\
+\end{tabular}}
+\caption{Latest published UCE checkpoints are pinned in config.json. Gemini uses stable embeddings with the retrieval-document prefix and no task-type field. All methods use the same saved splits and train-only hypothesis selection. Overall weights the included datasets equally. Significance uses Fisher tests with Bonferroni correction for 20 hypotheses per category. F1 averages defined distinct-concept scores. Five-fold OLS jointly predicts category from test concept judgments; RLHF pairs stay together. Missing annotations remain unanswered; no historical No override is applied. Regression missing policy: drop\_incomplete\_groups. Regression exclusions: llama-nemotron-uce/rlhf\_helpful: 2 texts excluded. LaTeX gold denotes better values within each row; lower significant incorrect is better. Colors do not indicate statistical significance.}
+\end{table}

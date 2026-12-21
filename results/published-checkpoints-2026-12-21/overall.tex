@@ -1,0 +1,14 @@
+% Requires xcolor with table option and graphicx.
+\begin{table}[p]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrrr}
+Dataset & Metric & \shortstack{uce-gemma} & \shortstack{llama-nemotron-uce} & \shortstack{uce-gemini} & \shortstack{hypothesaes} & \shortstack{tsae} \\
+\hline
+Overall & Significant correct (\%) & \cellcolor[HTML]{FFE082}81.0 & \cellcolor[HTML]{FFD966}83.1 & \cellcolor[HTML]{FFEEBB}76.9 & \cellcolor[HTML]{FFE490}80.0 & \cellcolor[HTML]{FFFFFF}71.9 \\
+Overall & Significant incorrect (\%) & \cellcolor[HTML]{FFD966}0.8 & \cellcolor[HTML]{FFE185}1.5 & \cellcolor[HTML]{FFFFFF}4.0 & \cellcolor[HTML]{FFF7E0}3.3 & \cellcolor[HTML]{FFFFFF}4.0 \\
+Overall & Top-50 balanced F1 & \cellcolor[HTML]{FFDB6E}0.854 & \cellcolor[HTML]{FFD966}0.862 & \cellcolor[HTML]{FFEAAA}0.794 & \cellcolor[HTML]{FFDA6B}0.857 & \cellcolor[HTML]{FFFFFF}0.707 \\
+Overall & CV explained variance (\%) & \cellcolor[HTML]{FFDE78}38.46 & \cellcolor[HTML]{FFD966}39.22 & \cellcolor[HTML]{FFDF7C}38.30 & \cellcolor[HTML]{FFF3CF}34.91 & \cellcolor[HTML]{FFFFFF}32.93 \\
+\end{tabular}}
+\caption{Latest published UCE checkpoints are pinned in config.json. Gemini uses stable embeddings with the retrieval-document prefix and no task-type field. All methods use the same saved splits and train-only hypothesis selection. Overall weights the included datasets equally. Significance uses Fisher tests with Bonferroni correction for 20 hypotheses per category. F1 averages defined distinct-concept scores. Five-fold OLS jointly predicts category from test concept judgments; RLHF pairs stay together. Missing annotations remain unanswered; no historical No override is applied. Regression missing policy: drop\_incomplete\_groups. Regression exclusions: llama-nemotron-uce/rlhf\_helpful: 2 texts excluded. LaTeX gold denotes better values within each row; lower significant incorrect is better. Colors do not indicate statistical significance.}
+\end{table}

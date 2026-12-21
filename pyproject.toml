@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "uce"
+version = "0.3.0"
+description = "CPU analysis of sparse Universal Concept Encoder activations"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "Kenny Peng"}, {name = "Jon Kleinberg"}, {name = "Nikhil Garg"}]
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "scipy>=1.10", "pandas>=2.0", "scikit-learn>=1.3"]
+
+[project.urls]
+Repository = "https://github.com/kennylpeng/uce"
+Documentation = "https://github.com/kennylpeng/uce#readme"
+Issues = "https://github.com/kennylpeng/uce/issues"
+
+[project.optional-dependencies]
+benchmarks = ["tqdm", "datasets>=2.18", "google-genai>=3", "openai[aiohttp]>=3", "httpx2", "tiktoken"]
+visualization = ["wordcloud>=1.9"]
+temporal-sae = ["torch>=2.6", "transformers>=4.56,<6", "huggingface_hub>=0.24", "safetensors>=0.4", "sentencepiece", "tqdm"]
+gemini = ["google-genai>=3", "torch>=2.6", "scipy>=1.11", "safetensors>=0.4", "huggingface_hub>=0.24", "tqdm"]
+annotation = ["openai[aiohttp]>=3", "httpx2", "tqdm>=4.0", "tiktoken"]
+dev = ["pytest>=8", "nbformat>=5.9"]
+notebooks = ["datasets>=2.18", "matplotlib>=3.7", "wordcloud>=1.9", "torch", "huggingface_hub>=0.24"]
+
+[project.scripts]
+uce = "uce.benchmarks.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"uce.benchmarks" = ["annotation_prompt.txt"]
+
+[tool.setuptools.data-files]
+"share/uce" = ["benchmarks/configs/final.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "benchmarks/tests"]
