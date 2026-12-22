@@ -6,20 +6,17 @@
 
 This repository contains:
 
-- **`uce`**, a CPU analysis library for binary concept activations, exposed
-  through the `ConceptExplorer` class.
 - A [quickstart notebook](notebooks/quickstart.ipynb) that encodes AG News
   headlines with UCE Gemma and explores concepts, word clouds, and category differences.
-- An independent [benchmark suite](benchmarks/README.md) comparing UCE Gemma,
-  Llama Nemotron UCE, UCE Gemini, HypotheSAEs, and Temporal SAE across six datasets.
-- A [results snapshot](results/README.md) with comparison tables, pinned settings,
-  input hashes, measurement provenance, and missing-annotation diagnostics.
+- Code for [evaluations](benchmarks/README.md) comparing UCE Gemma,
+  Llama Nemotron UCE, UCE Gemini, HypotheSAEs, and Temporal SAE across six datasets. See [results](results/README.md).
+- **`uce`**, an analysis library for binary concept activations, exposed
+  through the `ConceptExplorer` class.
 
-Published models are available on Hugging Face:
+Download UCEs on Hugging Face:
 [UCE Gemma](https://huggingface.co/klpeng/uce-gemma),
 [Llama Nemotron UCE](https://huggingface.co/klpeng/llama-nemotron-uce), and
 [UCE Gemini](https://huggingface.co/klpeng/uce-gemini).
-Model weights and bulk benchmark artifacts are downloaded or supplied separately.
 
 ## Start with the quickstart
 
