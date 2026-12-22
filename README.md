@@ -27,8 +27,8 @@ Model weights and bulk benchmark artifacts are downloaded or supplied separately
 Open [notebooks/quickstart.ipynb](notebooks/quickstart.ipynb) locally or
 [in Google Colab](https://colab.research.google.com/github/kennylpeng/uce/blob/main/notebooks/quickstart.ipynb).
 In Colab, choose **Runtime → Change runtime type → T4 GPU** and run the cells in
-order. The notebook installs its dependencies and pins the model and dataset
-revisions. It also supports CUDA, Apple MPS, and CPU locally. Setup installs the
+order. The notebook installs its dependencies and supports CUDA, Apple MPS, and
+CPU locally. Setup installs the
 encoder dependencies before loading data or models, and uses float32 text
 inference on CUDA GPUs without native BF16 support, including T4.
 
@@ -79,8 +79,7 @@ print(pd.DataFrame(explorer.search('sports')['data']))
 ```
 
 Use a UCE model to generate the matrix and dictionary for real texts. The
-quickstart uses the same pinned Gemma checkpoint as the benchmark configuration
-and retains continuous scores for ranking examples. It explicitly thresholds
+quickstart retains continuous scores for ranking examples. It explicitly thresholds
 those scores before the ConceptExplorer analyses. Use the corresponding model's
 threshold when loading other continuous score caches.
 
