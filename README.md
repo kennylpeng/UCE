@@ -2,8 +2,7 @@
 
 **Kenny Peng, Jon Kleinberg, Nikhil Garg**
 
-Turn text into named concept variables, explore differences between groups,
-and evaluate how well those variables support statistical analysis.
+[Universal Concept Encoders](https://kennypeng.me/uce) map unstructured inputs into vectors over interpretable concepts.
 
 This repository contains:
 
