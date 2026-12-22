@@ -1,4 +1,4 @@
-"""Semantic word clouds use document counts and preserve complete labels."""
+"""Semantic word clouds use document counts and shorten display labels."""
 import numpy as np
 import pytest
 
@@ -49,3 +49,24 @@ def test_wordcloud_requires_active_concepts_meeting_minimum():
         E.wordcloud(min_count=2)
     with pytest.raises(ValueError, match='positive integer'):
         E.wordcloud(top_n=0)
+
+
+def test_wordcloud_shortens_labels_and_combines_weights(monkeypatch):
+    labels = ['Sports (including football (soccer)), especially tournaments',
+              'Sports (basketball)', 'Business, Especially finance',
+              'Political (local, especially elections) parties', '(details only)']
+    E = ConceptExplorer([[1, 1, 1, 1, 1], [1, 0, 1, 0, 0]], ['a', 'b'],
+                        {i: {'label': label, 'category': 'semantic'}
+                         for i, label in enumerate(labels)})
+    received = {}
+    generate = wordcloud.WordCloud.generate_from_frequencies
+
+    def capture(self, frequencies, *args, **kwargs):
+        if not received:
+            received.update(frequencies)
+        return generate(self, frequencies, *args, **kwargs)
+
+    monkeypatch.setattr(wordcloud.WordCloud, 'generate_from_frequencies', capture)
+    E.wordcloud(min_count=1)
+    assert received == {'Sports': 3, 'Business': 2, 'Political parties': 1}
+    assert [record['label'] for record in E.concept_dict.values()] == labels

@@ -31,7 +31,8 @@ license, model terms, and citation instructions.
 | Math | [ShadenA/MathNet](https://huggingface.co/datasets/ShadenA/MathNet) |
 | Rotten Tomatoes | [cornell-movie-review-data/rotten_tomatoes](https://huggingface.co/datasets/cornell-movie-review-data/rotten_tomatoes) |
 | RLHF Helpful and Harmless | [Anthropic/hh-rlhf](https://huggingface.co/datasets/Anthropic/hh-rlhf) |
-| News | [fancyzhx/ag_news](https://huggingface.co/datasets/fancyzhx/ag_news) |
+| News benchmarks | [fancyzhx/ag_news](https://huggingface.co/datasets/fancyzhx/ag_news) |
+| Headline-only quickstart | [sh0416/ag_news](https://huggingface.co/datasets/sh0416/ag_news), using its separate title field |
 
 Dataset revisions and preprocessing are pinned in
 [dataset_builders.py](src/uce/benchmarks/dataset_builders.py). Obtain datasets

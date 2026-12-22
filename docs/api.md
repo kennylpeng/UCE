@@ -133,10 +133,13 @@ Return a PIL image showing the most common semantic concept labels. Requires
 `pip install 'uce[visualization]'` (also included in the
 `notebooks` extra).
 
-Only dictionary entries with `category='semantic'` are included. Labels stay
-intact; their font sizes reflect activating-document counts. `E.allowed` and
+Only dictionary entries with `category='semantic'` are included. Display labels
+omit parentheticals and trailing `, especially ...` clauses; the dictionary and
+other analysis results retain full labels. Font sizes reflect activation counts.
+Empty shortened labels are omitted; matching shortened labels share a summed
+weight. `E.allowed` and
 `min_count` restrict eligible concepts. Select up to `top_n` concepts by count,
-breaking ties by concept ID; exact duplicate labels share a combined weight.
+breaking ties by concept ID.
 Raises `ValueError` if there are no eligible active semantic concepts, including
 when the dictionary lacks category metadata. `top_n` must be positive.
 

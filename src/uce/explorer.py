@@ -4,6 +4,7 @@ from __future__ import annotations
 from collections.abc import Mapping
 from copy import deepcopy
 from numbers import Real
+import re
 
 import numpy as np
 from scipy import sparse
@@ -11,6 +12,14 @@ from scipy.stats import norm
 from ._utils import integer, targets, result
 from .statistics import contrast, ranked_ids, separation, wilson
 from .modeling import _select_joint
+
+
+def _wordcloud_label(label):
+    """Shorten display labels without changing the concept dictionary."""
+    while re.search(r'\([^()]*\)', label):
+        label = re.sub(r'\([^()]*\)', '', label)
+    label = re.split(r',\s*especially\b', label, maxsplit=1, flags=re.IGNORECASE)[0]
+    return ' '.join(label.split()).strip(' ,;')
 
 
 def _normalize_concept_dict(concept_dict, n_concepts):
@@ -107,7 +116,8 @@ class ConceptExplorer:
         """Return a PIL image of semantic concept labels weighted by document count.
 
         Requires category='semantic' in the concept dictionary and the optional
-        wordcloud package. Rendering options are passed to WordCloud.
+        wordcloud package. Display labels omit parentheticals and trailing
+        ', especially ...' clauses. Rendering options are passed to WordCloud.
         """
         top_n = integer(top_n, 'top_n', minimum=1)
         min_count = integer(min_count, 'min_count')
@@ -124,8 +134,11 @@ class ConceptExplorer:
             raise ImportError("Install wordcloud with pip install 'uce[visualization]'") from exc
         frequencies = {}
         for i in ids:
-            label = self.concept_dict[i]['label']
-            frequencies[label] = frequencies.get(label, 0) + int(self.counts[i])
+            label = _wordcloud_label(self.concept_dict[i]['label'])
+            if label:
+                frequencies[label] = frequencies.get(label, 0) + int(self.counts[i])
+        if not frequencies:
+            raise ValueError('No semantic labels remain after shortening word-cloud labels')
         options = dict(width=1200, height=600, background_color='white',
                        random_state=42, prefer_horizontal=1, relative_scaling=0.2,
                        max_font_size=48, margin=1, max_words=top_n)

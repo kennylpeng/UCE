@@ -9,8 +9,8 @@ This repository contains:
 
 - **`uce`**, a CPU analysis library for binary concept activations, exposed
   through the `ConceptExplorer` class.
-- A [quickstart notebook](notebooks/quickstart.ipynb) that encodes politician
-  tweets with UCE Gemma and explores prevalence, enrichment, and word clouds.
+- A [quickstart notebook](notebooks/quickstart.ipynb) that encodes AG News
+  headlines with UCE Gemma and explores concepts, word clouds, and category differences.
 - An independent [benchmark suite](benchmarks/README.md) comparing UCE Gemma,
   Llama Nemotron UCE, UCE Gemini, HypotheSAEs, and Temporal SAE across six datasets.
 - A [results snapshot](results/README.md) with comparison tables, pinned settings,
@@ -22,13 +22,18 @@ Published models are available on Hugging Face:
 [UCE Gemini](https://huggingface.co/klpeng/uce-gemini).
 Model weights and bulk benchmark artifacts are downloaded or supplied separately.
 
-## Start with the notebook
+## Start with the quickstart
 
 Open [notebooks/quickstart.ipynb](notebooks/quickstart.ipynb) locally or
 [in Google Colab](https://colab.research.google.com/github/kennylpeng/uce/blob/main/notebooks/quickstart.ipynb).
 In Colab, choose **Runtime → Change runtime type → T4 GPU** and run the cells in
 order. The notebook installs its dependencies and pins the model and dataset
-revisions. It also supports CUDA, Apple MPS, and CPU locally.
+revisions. It also supports CUDA, Apple MPS, and CPU locally. Setup installs the
+encoder dependencies before loading data or models, and uses float32 text
+inference on CUDA GPUs without native BF16 support, including T4.
+
+The quickstart uses 250 headlines per news category and keeps the encodings in
+memory for exploration. It uses one sample and does not save artifacts.
 
 ## Install UCE
 
@@ -75,8 +80,9 @@ print(pd.DataFrame(explorer.search('sports')['data']))
 
 Use a UCE model to generate the matrix and dictionary for real texts. The
 quickstart uses the same pinned Gemma checkpoint as the benchmark configuration
-and requests binary encodings. Threshold continuous score caches using the
-corresponding model's threshold before passing them to ConceptExplorer.
+and retains continuous scores for ranking examples. It explicitly thresholds
+those scores before the ConceptExplorer analyses. Use the corresponding model's
+threshold when loading other continuous score caches.
 
 | Method | Question |
 |---|---|
@@ -122,7 +128,7 @@ make no API requests.
 ```text
 src/uce/                  Analysis library
 src/uce/benchmarks/        Benchmark implementation and model adapters
-notebooks/                Quickstart notebook
+notebooks/                AG News quickstart
 docs/                     API, methodology, and encoding guides
 benchmarks/               Runner, pinned configuration, guides, and tests
 results/                  Compact historical benchmark snapshot
